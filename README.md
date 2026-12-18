@@ -2,7 +2,7 @@
 
 A self-hostable, OpenAI-compatible gateway for free-tier and low-cost LLM providers. Configure your own provider keys; this project does not bundle keys or promise unlimited free inference.
 
-## Features
+## Version 2 features\n- Admin dashboard for generating and revoking API keys (keys are hashed; plaintext shown once)\n- SQLite request-usage analytics by model and key for the last 30 days\n- Per-key authentication and rate limiting\n\n## Features
 - OpenAI-compatible `POST /v1/chat/completions` and `GET /v1/models`
 - Provider routing for Groq, OpenRouter and Google Gemini
 - Simple browser playground at `/`
@@ -38,7 +38,7 @@ curl http://localhost:8000/v1/chat/completions \\
 
 If `FREELLMAPI_CLIENT_KEY` is blank, client authentication is disabled. Set a strong random value before exposing the service publicly.
 
-## Environment
+## Admin setup\nSet a strong unique `ADMIN_TOKEN` in your server environment. Open the home page, enter that token in the Admin dashboard, then generate API keys. Copy each key immediately because only its hash is stored. Give developers the generated key as a Bearer token. The admin token must never be placed in public client code or committed to Git.\n\nUsage data and API keys are stored in SQLite. Mount persistent storage for `freellmapi.db` in production. This version does not yet include public user registration, billing, multi-tenant quotas or streaming.\n\n## Environment
 See `.env.example`. Never commit real API keys. Provider usage limits, free tiers and terms are controlled by the providers.
 
 ## Deployment
